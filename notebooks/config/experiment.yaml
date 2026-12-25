@@ -1,0 +1,16 @@
+seed: 20261225
+outage_hours_training: [0, 8]      # uniform integer duration, inclusive
+training_replicates: 3             # outage draws per training state
+lvr_max_sites: 3                   # number of line voltage regulators
+model_seeds: [1, 2, 3, 4, 5]
+bootstrap_draws: 5000
+primary_metric: macro-F1 averaged over outages of 1-8 h
+applied_metric: share of admissible states R
+
+# Eight configurations per model; the best macro-F1 on the tuning topologies is kept.
+search_spaces:
+  logistic_regression: {C: [0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30]}
+  random_forest: {min_samples_leaf: [1, 3, 8, 15], max_features: [sqrt, 0.5]}
+  lightgbm: {num_leaves: [7, 15], n_estimators: [200, 400], min_child_samples: [20, 60]}
+  mlp: {hidden: [[32], [64, 32], [96, 48], [128, 64]], alpha: [0.001, 0.1]}
+  gcn: {hidden: [32, 64], learning_rate: [0.001, 0.003], dropout: [0.1, 0.3]}
