@@ -1,0 +1,8 @@
+method,training time (s),decision time per state (ms)
+LinDistFlow,not trained,0.00756263
+AC,not trained,0.143577
+LogReg,0.03,0.00842752
+RandomForest,1.63,0.0914723
+GCN,22.37,0.0235724
+LightGBM,1.59,0.0258118
+MLP,2.06,0.00948355

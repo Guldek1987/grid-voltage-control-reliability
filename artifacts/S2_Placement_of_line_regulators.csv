@@ -1,0 +1,5 @@
+regulators,added line,"admissible states R, %","load outside limits, %"
+0,none (OLTC only),0,38.7061
+1,9–10,33.0498,20.6999
+2,27–28,64.7631,9.80246
+3,20–21,83.7181,3.51318
